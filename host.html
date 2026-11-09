@@ -2792,9 +2792,9 @@
         });
     </script>
 
-    <!-- E11 瀏覽統計（沿用現有 Apps Script，action=track） -->
+    <!-- E11 瀏覽統計（寫入 Google Sheet「trackLog」） -->
     <script>
-        const TRACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyGHmk5ush8lE_nxKGCtUcIDdjVtdFg5BlSBhsHPHnShDfOLbdQTaCVMK_LeZxtTTG4/exec';
+        const TRACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwJ65cEYoDJ8dR5nBs1J1wp-aZ1hVhoCq3C_9AtPwVREeA-uZqN1HANpzPi8jp-SM2V7w/exec';
         const TRACK_KEY = 'waahaa-track';
 
         function trackView(view) {
@@ -2813,21 +2813,19 @@
                 }
                 sessionStorage.setItem(TRACK_KEY + ':last', String(now));
 
-                const body = new URLSearchParams({
-                    action: 'track',
-                    page: location.pathname + location.search,
+                const payload = {
+                    page: location.pathname + location.hash,
+                    ua: navigator.userAgent,
+                    ref: document.referrer || '',
                     view: view,
                     lang: (typeof LANG !== 'undefined' ? LANG : ''),
-                    ref: document.referrer || '',
-                    screen: window.innerWidth + 'x' + window.innerHeight,
-                    tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
                     sid: sid
-                });
+                };
                 fetch(TRACK_ENDPOINT, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: body.toString(),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload),
                     keepalive: true
                 }).catch(function () {});
             } catch (e) {}
