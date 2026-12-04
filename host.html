@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>仕人工作室 Waahaa SJ Studio｜香港 STEAM Art-Tech 到校課程及工作坊｜投影映射、AI 影像與金工</title>
-    <meta name="description" content="Waahaa SJ Studio 仕人工作室為香港中學、VTC 及社區機構提供 STEAM 與 Art-Tech 到校工作坊：Projection Mapping 投影映射、ComfyUI 生成式 AI 影像、互動藝術、AI 平面與網頁設計、策展生涯規劃及紅銅金工珠寶工藝，可配合全方位學習津貼與學校活動安排，歡迎查詢方案報價。">
+    <meta name="description" content="Waahaa SJ Studio 仕人工作室為香港小學、中學及社區機構提供 STEAM 與 Art-Tech 到校工作坊：Projection Mapping 投影映射、ComfyUI 生成式 AI 影像、互動藝術、AI 平面與網頁設計、策展生涯規劃及紅銅金工珠寶工藝，可配合全方位學習津貼與學校活動安排，歡迎查詢方案報價。">
     <meta name="theme-color" content="#0c0a09">
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230c0a09'/%3E%3Ctext%20x='32'%20y='46'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-style='italic'%20font-weight='bold'%20font-size='26'%20fill='%23ffffff'%3EWH%3C/text%3E%3C/svg%3E">
     <meta property="og:type" content="website">
@@ -322,6 +322,46 @@
 }
     </script>
 
+    <!-- FAQ 結構化資料 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "你們可以到校為學校或機構舉辦課程嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。我們提供到校課程與單元體驗工作坊，導師攜教材器材到校，配合學校上課時間、全方位學習日或課外活動安排；課程亦可在工作室或指定場地進行。" }
+        },
+        {
+          "@type": "Question",
+          "name": "課程對象是誰？人數和時數如何安排？",
+          "acceptedAnswer": { "@type": "Answer", "text": "對象涵蓋小學、中學及成人興趣班。每場建議人數、堂數與時數會按年級、課程主題及場地調整。歡迎聯絡提供對象、級別與預估人數，我們會擬定合適方案。" }
+        },
+        {
+          "@type": "Question",
+          "name": "課程可以配合哪些資助或津貼？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可配合「『智』啟學教」撥款、優質教育基金（QEF）主題網絡、全方位學習津貼／姊妹學校計劃，以及 STEAM 與非遺文化傳承相關資助；我們亦可協助撰寫符合資助要求的方案書。各計劃申請資格與截止日期，以教育局及基金最新公告為準。" }
+        },
+        {
+          "@type": "Question",
+          "name": "收費如何計算？",
+          "acceptedAnswer": { "@type": "Answer", "text": "課程按主題、堂數、人數、器材與場地需要個別報價，網站不設劃一收費。歡迎透過聯絡表單或電郵提供需求，我們會提供課程方案與報價，並可安排免費諮詢。" }
+        },
+        {
+          "@type": "Question",
+          "name": "教材、器材與場地由誰準備？",
+          "acceptedAnswer": { "@type": "Answer", "text": "一般教學器材與教材由我們準備並帶到場；場地基本條件（如空間、投影或電力）會在方案階段與校方確認。金工課程所需工具與材料由我們提供，學生成品可自行帶回。" }
+        },
+        {
+          "@type": "Question",
+          "name": "可以配合學校主題活動或系列長期課程嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。除單元工作坊外，我們亦提供系列常規課程、展覽策展與生涯規劃主題活動，可按學校 STEAM、非遺文化、藝術科技或共融目標訂製內容。" }
+        }
+      ]
+    }
+    </script>
+
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Three.js -->
@@ -379,6 +419,11 @@
             border-radius: 9999px;
             white-space: nowrap;
         }
+        /* FAQ 手風琴 */
+        .faq-item summary { list-style: none; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-plus { transition: transform .2s ease; }
+        .faq-item[open] .faq-plus { transform: rotate(45deg); }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
@@ -461,7 +506,7 @@
             </div>
             <div class="md:w-2/3 border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 md:pl-8">
                 <p class="text-gray-600 leading-relaxed font-medium" data-i18n-html="about_p">
-                    <strong class="text-black">Waahaa SJ Studio</strong>專營STEAM與ART TECH及視覺設計，教學經驗豐富，曾獲邀於 IVE 及其他機構主辦ART TECH及AI工作坊。我們提供「常規課程與單元體驗」一站式 Art-Tech 方案，結合雲端平台，引導學生掌握 AI 與互動藝術創意，擴闊未來視野。金工方面，設有紅銅首飾、非遺工藝等多元工作坊，由具專業經驗的導師帶領學生由零開始創作，體驗傳統工藝之美。我們提供一站式課程規劃、專業導師到校、教材器材配套，配合校本課程與課外活動安排。
+                    <strong class="text-black">Waahaa SJ Studio</strong>專營STEAM與ART TECH及視覺設計，教學經驗豐富，曾獲邀於不同機構主辦 Art-Tech 及 AI 工作坊。我們提供「常規課程與單元體驗」一站式 Art-Tech 方案，結合雲端平台，引導學生掌握 AI 與互動藝術創意，擴闊未來視野。金工方面，設有紅銅首飾、非遺工藝等多元工作坊，由具專業經驗的導師帶領學生由零開始創作，體驗傳統工藝之美。我們提供一站式課程規劃、專業導師到校、教材器材配套，配合校本課程與課外活動安排。
                 </p>
             </div>
         </div>
@@ -904,6 +949,60 @@
                 <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
                     <img loading="lazy" decoding="async" src="imagev03.jpg" alt="活動花絮" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110">
                 </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5 常見問題 -->
+    <section id="faq" class="bg-gray-50/70 py-24 px-4 border-b border-gray-200/50 relative z-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-gray-900 tracking-wide" data-i18n="faq_h2">常見問題</h2>
+                <p class="text-gray-500 mt-2 font-medium" data-i18n="faq_sub">課程安排、資助申請、收費與場地的常見疑問</p>
+            </div>
+            <div class="space-y-3">
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q1">你們可以到校為學校或機構舉辦課程嗎？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a1">可以。我們提供到校課程與單元體驗工作坊，導師攜教材器材到校，配合學校上課時間、全方位學習日或課外活動安排；課程亦可在工作室或指定場地進行。</p>
+                </details>
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q2">課程對象是誰？人數和時數如何安排？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a2">對象涵蓋小學、中學及成人興趣班。每場建議人數、堂數與時數會按年級、課程主題及場地調整。歡迎聯絡提供對象、級別與預估人數，我們會擬定合適方案。</p>
+                </details>
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q3">課程可以配合哪些資助或津貼？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a3">可配合「『智』啟學教」撥款、優質教育基金（QEF）主題網絡、全方位學習津貼／姊妹學校計劃，以及 STEAM 與非遺文化傳承相關資助；我們亦可協助撰寫符合資助要求的方案書。各計劃申請資格與截止日期，以教育局及基金最新公告為準。</p>
+                </details>
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q4">收費如何計算？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a4">課程按主題、堂數、人數、器材與場地需要個別報價，網站不設劃一收費。歡迎透過聯絡表單或電郵提供需求，我們會提供課程方案與報價，並可安排免費諮詢。</p>
+                </details>
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q5">教材、器材與場地由誰準備？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a5">一般教學器材與教材由我們準備並帶到場；場地基本條件（如空間、投影或電力）會在方案階段與校方確認。金工課程所需工具與材料由我們提供，學生成品可自行帶回。</p>
+                </details>
+                <details class="faq-item group rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer">
+                        <span class="font-semibold text-gray-900" data-i18n="faq_q6">可以配合學校主題活動或系列長期課程嗎？</span>
+                        <span class="faq-plus shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 text-lg leading-none">+</span>
+                    </summary>
+                    <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq_a6">可以。除單元工作坊外，我們亦提供系列常規課程、展覽策展與生涯規劃主題活動，可按學校 STEAM、非遺文化、藝術科技或共融目標訂製內容。</p>
+                </details>
             </div>
         </div>
     </section>
@@ -2153,7 +2252,7 @@
                 hero_intro: 'Designed for Hong Kong schools, with on-site courses and single-session workshops. Combining interactive web work, real-time visual computing and generative AI, students create immersive artworks with their own hands; separate metalwork and jewellery workshops build focus and craftsmanship in traditional craft, in step with the coming fusion of AI and art.',
                 hero_cta: 'Browse courses and workshops',
                 about_h2: 'About us',
-                about_p: '<strong class="text-black">Waahaa SJ Studio</strong> focuses on STEAM, Art-Tech and visual design, with extensive teaching experience; we have been invited to run Art-Tech and AI workshops at IVE and other institutions. We offer a one-stop Art-Tech programme of regular courses and single-session experiences, using cloud platforms to help students master AI and interactive art and widen their horizons. In metalwork we run copper jewellery, intangible-heritage craft and other workshops, led by experienced tutors who take students from zero to a finished piece. We provide end-to-end programme planning, experienced tutors on site, teaching materials and equipment support, and flexible arrangements around school-based curricula and extracurricular activities.',
+                about_p: '<strong class="text-black">Waahaa SJ Studio</strong> focuses on STEAM, Art-Tech and visual design, with extensive teaching experience; we have been invited to run Art-Tech and AI workshops at various institutions. We offer a one-stop Art-Tech programme of regular courses and single-session experiences, using cloud platforms to help students master AI and interactive art and widen their horizons. In metalwork we run copper jewellery, intangible-heritage craft and other workshops, led by experienced tutors who take students from zero to a finished piece. We provide end-to-end programme planning, experienced tutors on site, teaching materials and equipment support, and flexible arrangements around school-based curricula and extracurricular activities.',
                 catalog_h2: 'Regular courses and single-session workshops',
                 catalog_sub: 'STEAM-based, and flexible around school timetables and extracurricular schedules',
                 cat_all: 'All',
@@ -2162,6 +2261,20 @@
                 empty_title: 'Courses in this category are being prepared',
                 empty_body: 'If you are interested, <a href="#contact" class="text-black font-semibold underline underline-offset-4">contact us</a> for the latest schedule',
                 gallery_h2: 'Class moments · student outcomes and portfolio',
+                faq_h2: 'FAQ',
+                faq_sub: 'Common questions about course arrangements, funding, pricing and venues',
+                faq_q1: 'Do you run on-site courses at schools or organisations?',
+                faq_a1: 'Yes. We provide on-site courses and single-session workshops. Tutors bring materials and equipment to your venue, and sessions fit around school timetables, other-learning-experience days or extracurricular activities. Sessions can also be held at our studio or another designated venue.',
+                faq_q2: 'Who are the courses for? How are class size and session length arranged?',
+                faq_a2: 'Courses suit primary and secondary school students and adult interest groups. Recommended class size, number of sessions and duration are adjusted by level, topic and venue. Contact us with your target group, level and estimated class size, and we will propose a suitable plan.',
+                faq_q3: 'Which grants or subsidies can the courses support?',
+                faq_a3: 'Courses can support applications under the AI for Empowering Learning and Teaching funding, the Quality Education Fund (QEF) Thematic Network Scheme, the Other Learning Experiences Grant / sister-school schemes, and STEAM or intangible-heritage cultural funding. We can also help draft proposals that meet funding requirements. Eligibility and deadlines are subject to the latest announcements from the Education Bureau and the relevant funds.',
+                faq_q4: 'How is the fee calculated?',
+                faq_a4: 'Pricing is quoted per programme based on topic, number of sessions, class size, equipment and venue; there is no fixed public price. Use the contact form or email us with your requirements, and we will send a proposal and quotation, or arrange a free consultation.',
+                faq_q5: 'Who provides the teaching materials, equipment and venue?',
+                faq_a5: 'We prepare and bring the usual teaching materials and equipment. Basic venue conditions (space, projection, power supply) are confirmed with the school at the proposal stage. Metalwork tools and materials are provided by us, and students take their finished pieces home.',
+                faq_q6: 'Can you tailor themed events or a longer series of courses?',
+                faq_a6: 'Yes. Besides single-session workshops, we offer regular course series, exhibition curation and career-planning themed activities, tailored to your school\'s STEAM, intangible-heritage, Art-Tech or inclusion goals.',
                 contact_h2: 'Contact us / book a session',
                 contact_sub: 'Schools, institutions and groups are welcome. We will reply promptly with a course proposal and quotation, or arrange a free consultation.',
                 contact_email_intro: 'Or email us:',
