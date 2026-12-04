@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waahaa-sj.github.io/steam/sitemap.xml
