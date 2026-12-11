@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>找不到頁面｜Waahaa SJ Studio 仕人工作室</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0c0a09">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230c0a09'/%3E%3Ctext%20x='32'%20y='46'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-style='italic'%20font-weight='bold'%20font-size='26'%20fill='%23ffffff'%3EWH%3C/text%3E%3C/svg%3E">
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background-color: #0c0a09;
+            background-image:
+                radial-gradient(120% 80% at 50% -10%, rgba(120, 113, 108, 0.22), rgba(12, 10, 9, 0) 60%),
+                radial-gradient(60% 40% at 85% 110%, rgba(87, 83, 78, 0.18), rgba(12, 10, 9, 0) 70%);
+            color: #e7e5e4;
+            font-family: -apple-system, "Helvetica Neue", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 22px;
+        }
+        .wrap { width: 100%; max-width: 620px; text-align: center; }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            text-decoration: none;
+        }
+        .mark {
+            display: inline-block;
+            width: 42px; height: 42px;
+            border-radius: 11px;
+            background: #0c0a09;
+            border: 1px solid #33302c;
+            color: #fff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 13px;
+            line-height: 40px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .brand-text {
+            font-size: 12px;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: #a8a29e;
+            font-weight: 700;
+        }
+
+        .code {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(88px, 24vw, 168px);
+            line-height: 0.9;
+            color: #1c1917;
+            -webkit-text-stroke: 1.2px rgba(168, 162, 158, 0.45);
+            letter-spacing: 0.02em;
+            margin: 0 0 12px;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: clamp(20px, 4.4vw, 26px);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #fafaf9;
+            margin: 0 0 14px;
+        }
+        .en {
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #78716c;
+            margin: 0 0 26px;
+            font-weight: 700;
+        }
+        p.lead {
+            font-size: 14.5px;
+            line-height: 1.9;
+            color: #a8a29e;
+            margin: 0 auto 34px;
+            max-width: 460px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 44px;
+        }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 13px 26px;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .btn-primary { background: #fafaf9; color: #0c0a09; }
+        .btn-primary:hover { background: #d6d3d1; transform: translateY(-1px); }
+        .btn-ghost { border: 1px solid #44403c; color: #d6d3d1; }
+        .btn-ghost:hover { border-color: #a8a29e; color: #fff; }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(68,64,60,0), rgba(68,64,60,0.9), rgba(68,64,60,0));
+            margin-bottom: 26px;
+        }
+        .quick-label {
+            font-size: 11px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #78716c;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .quick {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            text-align: left;
+        }
+        .quick a {
+            display: block;
+            text-decoration: none;
+            border: 1px solid #292524;
+            background: rgba(28, 25, 23, 0.6);
+            border-radius: 12px;
+            padding: 13px 15px;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .quick a:hover { border-color: #57534e; background: rgba(41, 37, 36, 0.85); }
+        .quick .num {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: #78716c;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .quick .name { font-size: 13px; font-weight: 700; color: #e7e5e4; line-height: 1.5; }
+
+        .foot {
+            margin-top: 38px;
+            font-size: 12px;
+            color: #78716c;
+            line-height: 1.9;
+        }
+        .foot a { color: #d6d3d1; text-decoration: none; border-bottom: 1px solid rgba(214, 211, 209, 0.3); }
+        .foot a:hover { border-color: #d6d3d1; }
+
+        @media (max-width: 560px) {
+            .quick { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .actions .btn { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn, .quick a { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <a class="brand" href="https://waahaa-sj.github.io/steam/">
+            <span class="mark" aria-hidden="true">WH</span>
+            <span class="brand-text">Waahaa SJ Studio 仕人工作室</span>
+        </a>
+
+        <p class="code" aria-hidden="true">404</p>
+        <h1>找不到這個頁面</h1>
+        <p class="en">Page not found</p>
+        <p class="lead">
+            這個連結可能已經更改，或者網址輸入有誤。<br>
+            你可以返回課程目錄，看看我們現有的 STEAM 與 Art-Tech 課程。<br>
+            <span style="color:#78716c; font-size:13px;">如需協助，歡迎電郵 waahaa.sj@gmail.com。</span>
+        </p>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="https://waahaa-sj.github.io/steam/#catalog">返回課程目錄</a>
+            <a class="btn btn-ghost" href="https://waahaa-sj.github.io/steam/">回到首頁</a>
+        </div>
+
+        <div class="divider"></div>
+        <p class="quick-label">Popular courses · 熱門課程</p>
+        <div class="quick">
+            <a href="https://waahaa-sj.github.io/steam/#course/01">
+                <span class="num">01</span>
+                <span class="name">Projection Mapping 投影映射工作坊</span>
+            </a>
+            <a href="https://waahaa-sj.github.io/steam/#course/07">
+                <span class="num">07</span>
+                <span class="name">展覽策展生涯規劃系列</span>
+            </a>
+            <a href="https://waahaa-sj.github.io/steam/#course/08">
+                <span class="num">08</span>
+                <span class="name">紅銅開口戒指 / 手鐲工作坊</span>
+            </a>
+            <a href="https://waahaa-sj.github.io/steam/#course/02">
+                <span class="num">02</span>
+                <span class="name">生成式 AI 影像課（ComfyUI）</span>
+            </a>
+        </div>
+
+        <p class="foot">
+            Waahaa SJ Studio 仕人工作室｜香港 STEAM &amp; Art-Tech 到校課程<br>
+            <a href="mailto:waahaa.sj@gmail.com">waahaa.sj@gmail.com</a>
+        </p>
+    </main>
+</body>
+</html>
