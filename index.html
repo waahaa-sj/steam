@@ -941,16 +941,17 @@
             <div class="text-center mb-14">
                 <h2 class="text-3xl font-black text-gray-900 tracking-wide" data-i18n="gallery_h2">活動花絮｜學生成果與作品集</h2>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 items-stretch">
-                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white">
-                    <img loading="lazy" decoding="async" src="imagev01.jpg" alt="活動花絮" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"><figcaption class="p-4 text-sm leading-relaxed text-gray-700">聖若瑟英文中學音樂劇</figcaption>
+            <div class="relative"><div class="flex justify-end gap-2 mb-4"><button type="button" aria-label="上一張活動相片" data-i18n-aria="gallery_prev" onclick="document.getElementById('gallery-track').scrollBy({left:-document.getElementById('gallery-track').clientWidth*0.85,behavior:'smooth'})" class="w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm text-xl leading-none text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2"><span aria-hidden="true">&#8249;</span></button><button type="button" aria-label="下一張活動相片" data-i18n-aria="gallery_next" onclick="document.getElementById('gallery-track').scrollBy({left:document.getElementById('gallery-track').clientWidth*0.85,behavior:'smooth'})" class="w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm text-xl leading-none text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2"><span aria-hidden="true">&#8250;</span></button></div><div id="gallery-track" tabindex="0" aria-label="活動花絮相簿，可左右滑動" data-i18n-aria="gallery_track" class="flex items-stretch gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2">
+                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white shrink-0 basis-[82%] sm:basis-[46%] lg:basis-[31%] snap-start">
+                    <img loading="lazy" decoding="async" src="imagev01.jpg" alt="活動花絮" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"><figcaption class="p-4 text-sm leading-relaxed text-gray-700" data-i18n="gallery_caption_musical">聖若瑟英文中學音樂劇</figcaption>
                 </figure>
-                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white">
+                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white shrink-0 basis-[82%] sm:basis-[46%] lg:basis-[31%] snap-start">
                     <img loading="lazy" decoding="async" src="imagev02.jpg" alt="活動花絮" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110">
                 </figure>
-                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white">
-                    <img loading="lazy" decoding="async" src="imagev03.jpg" alt="活動花絮" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"></figure><figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white"><img loading="lazy" decoding="async" src="330123F3-05B7-44ED-AC18-E6FAA9365660-photo-34DC83D3-E2C1-4CFA-8205-172CCDCD6AE3.jpg" alt="學生到訪 The Moon Smith 工作室製作紅銅開口戒指" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"><figcaption class="p-4 text-sm leading-relaxed text-gray-700">企業參觀及工作坊｜The Moon Smith 紅銅戒指製作<span class="mt-3 flex items-center gap-3"><img loading="lazy" decoding="async" src="7245CC26-4F57-4A01-9F8F-FB1BE5675B5D-photo-E0ACD95D-8EA1-4DD0-B48D-8983B0FFB966.jpg" alt="刻字紅銅戒指成品" class="w-16 h-16 rounded-lg object-cover border border-gray-100"><strong class="text-gray-900">成品：刻字紅銅戒指</strong></span></figcaption>
+                <figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white shrink-0 basis-[82%] sm:basis-[46%] lg:basis-[31%] snap-start">
+                    <img loading="lazy" decoding="async" src="imagev03.jpg" alt="活動花絮" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"></figure><figure class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col bg-white shrink-0 basis-[82%] sm:basis-[46%] lg:basis-[31%] snap-start"><img loading="lazy" decoding="async" src="330123F3-05B7-44ED-AC18-E6FAA9365660-photo-34DC83D3-E2C1-4CFA-8205-172CCDCD6AE3.jpg" alt="學生到訪 The Moon Smith 工作室製作紅銅開口戒指" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-110"><figcaption class="p-4 text-sm leading-relaxed text-gray-700"><span data-i18n="gallery_caption_workshop">企業參觀及工作坊｜The Moon Smith 紅銅戒指製作</span></figcaption>
                 </figure>
+            </div>
             </div>
         </div>
     </section>
@@ -2268,7 +2269,7 @@
                 cat_curation: 'Curation',
                 empty_title: 'Courses in this category are being prepared',
                 empty_body: 'If you are interested, <a href="#contact" class="text-black font-semibold underline underline-offset-4">contact us</a> for the latest schedule',
-                gallery_h2: 'Class moments · student outcomes and portfolio',
+                gallery_h2: 'Class moments · student outcomes and portfolio', gallery_caption_musical: 'St Joseph’s College Musical', gallery_caption_workshop: 'Enterprise Visit & Workshop | The Moon Smith Copper Ring Making', gallery_prev: 'Previous activity photo', gallery_next: 'Next activity photo', gallery_track: 'Activity highlights gallery, scroll horizontally',
                 faq_h2: 'FAQ',
                 faq_sub: 'Common questions about course arrangements, funding, pricing and venues',
                 faq_q1: 'Do you run on-site courses at schools or organisations?',
@@ -2354,8 +2355,8 @@
         }
 
         function applyUI(lang) {
-            document.querySelectorAll('[data-i18n], [data-i18n-html], [data-i18n-ph]').forEach(function (el) {
-                if (el.dataset.i18nPh) {
+            document.querySelectorAll('[data-i18n], [data-i18n-html], [data-i18n-ph], [data-i18n-aria]').forEach(function (el) {
+                if (el.dataset.i18nAria) { if (!el.dataset.zhAria) el.dataset.zhAria = el.getAttribute('aria-label') || ''; const ariaKey = el.dataset.i18nAria; el.setAttribute('aria-label', (lang === 'en' && I18N_UI.en[ariaKey]) ? I18N_UI.en[ariaKey] : el.dataset.zhAria); return; } if (el.dataset.i18nPh) {
                     if (!el.dataset.zhPh) el.dataset.zhPh = el.placeholder;
                     const key = el.dataset.i18nPh;
                     el.placeholder = (lang === 'en' && I18N_UI.en[key]) ? I18N_UI.en[key] : el.dataset.zhPh;
@@ -2839,7 +2840,7 @@
                         </div>` : ''}
 
                     </div>
-                    ${loc.video ? `<div class="border-t border-gray-100"><div class="aspect-video bg-black"><iframe src="https://www.youtube.com/embed/${loc.video}" title="${loc.title} ${ui("video_title")}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>` : ''}
+                    ${id === '08' ? `<figure class="mt-8 border-t border-gray-100 pt-6 px-8 md:px-12 pb-8"><img loading="lazy" decoding="async" src="7245CC26-4F57-4A01-9F8F-FB1BE5675B5D-photo-E0ACD95D-8EA1-4DD0-B48D-8983B0FFB966.jpg" alt="${LANG === 'en' ? 'Finished piece: engraved copper ring' : '成品：刻字紅銅戒指'}" class="w-full max-w-sm mx-auto aspect-[4/3] object-cover rounded-xl border border-gray-100"><figcaption class="mt-3 text-center text-sm font-semibold text-gray-700">${LANG === 'en' ? 'Finished piece: engraved copper ring' : '成品：刻字紅銅戒指'}</figcaption></figure>` : ''} ${loc.video ? `<div class="border-t border-gray-100"><div class="aspect-video bg-black"><iframe src="https://www.youtube.com/embed/${loc.video}" title="${loc.title} ${ui("video_title")}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>` : ''}
                 </div>`;
 
             catalogSection.style.display = 'none';
