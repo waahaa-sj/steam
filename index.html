@@ -1018,21 +1018,21 @@
                 <p class="text-stone-400 mt-2 text-sm" data-i18n="contact_sub">歡迎學校、機構、團體聯絡。我們將儘速回覆，並提供課程方案與報價；亦可預約免費諮詢。</p>
             </div>
             
-            <form id="contact-form" class="space-y-4 text-gray-900 mb-20 relative z-20 max-w-xl mx-auto"><p class="text-sm text-stone-300 leading-relaxed" data-i18n="form_note">只需填寫學校／機構、聯絡人，以及電話或電郵其中一項；課程／需求可簡單註明對象、人數與期望日期。亦可直接經 WhatsApp 或電郵查詢。</p>
+            <form id="contact-form" novalidate class="space-y-4 text-gray-900 mb-20 relative z-20 max-w-xl mx-auto"><p class="text-sm text-stone-300 leading-relaxed" data-i18n="form_note">只需填寫學校／機構、聯絡人，以及電話或電郵其中一項；課程／需求可簡單註明對象、人數與期望日期。亦可直接經 WhatsApp 或電郵查詢。</p>
                 <div class="grid grid-cols-2 gap-4">
-                    <input type="text" name="name" placeholder="您的姓名 / 職稱" data-i18n-ph="ph_name" required class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
-                    <input type="text" name="company" placeholder="學校 / 機構名稱" data-i18n-ph="ph_company" required class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
+                    <input type="text" name="name" placeholder="* 您的姓名 / 職稱（必填）" data-i18n-ph="ph_name" required class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
+                    <input type="text" name="company" placeholder="* 公司 / 學校名稱（必填）" data-i18n-ph="ph_company" required class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
                 </div>
-                <input type="email" name="email" placeholder="聯絡電子信箱（與電話二選一）" data-i18n-ph="ph_email" class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
-                <input type="tel" name="phone" placeholder="聯絡電話（與電郵二選一）" data-i18n-ph="ph_phone" class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
-                <textarea rows="4" name="message" placeholder="請簡述您的需求（例如：預計對象、級別、預估人數、期望時間等）" data-i18n-ph="ph_message" class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200"></textarea>
+                <input type="email" name="email" placeholder="電郵地址（選填）" data-i18n-ph="ph_email" class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
+                <input type="tel" name="phone" placeholder="* 聯絡電話（必填）" data-i18n-ph="ph_phone" required class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200">
+                <textarea rows="4" name="message" placeholder="留言內容（選填）：請簡述您的需求（例如：預計對象、級別、預估人數、期望時間等）" data-i18n-ph="ph_message" class="p-3 rounded-lg w-full text-sm bg-white border border-gray-200"></textarea>
                 <!-- 防機器人：真人看不到，填入即視為 spam -->
                 <div class="hidden" aria-hidden="true">
                     <input type="text" name="website" tabindex="-1" autocomplete="off">
                 </div>
 
                 <button type="submit" id="submit-btn" class="w-full bg-white text-stone-900 font-bold py-3 rounded-lg hover:bg-stone-200 transition shadow-lg tracking-wider" data-i18n="btn_submit">提交</button>
-                <p id="form-status" class="text-sm text-center hidden" role="status" aria-live="polite"></p>
+                <p <p class="text-xs text-center opacity-70">提交即同意記錄 IP 及大概位置作查詢跟進。By submitting, you agree that your IP address and approximate location may be recorded for enquiry follow-up.</p><p id="form-status" class="text-sm text-center hidden" role="status" aria-live="polite"></p>
             </form>
             <!-- 聯絡資料 -->
             <div class="text-center mb-16 -mt-12 relative z-20">
@@ -2287,11 +2287,11 @@
                 contact_h2: 'Contact us / book a session',
                 contact_sub: 'Schools, institutions and groups are welcome. We will reply promptly with a course proposal and quotation, or arrange a free consultation.',
                 contact_email_intro: 'Or email us:',
-                ph_name: 'Your name / title',
-                ph_company: 'School / organisation',
-                ph_email: 'Email (or phone)',
-                ph_phone: 'Phone (or email)',
-                ph_message: 'Tell us what you need (target group, level, class size, preferred dates...)',
+                ph_name: '* Name / Title (required)',
+                ph_company: '* Company / School (required)',
+                ph_email: 'Email (optional)',
+                ph_phone: '* Phone (required)',
+                ph_message: 'Message (optional): Tell us what you need (target group, level, class size, preferred dates...)',
                 btn_submit: 'Submit',
                 form_sending: 'Sending...', detail_cta: 'Contact us to arrange this course', detail_whatsapp: 'WhatsApp enquiry for this course', detail_funding_title: 'School funding and tailored quotation', detail_funding: 'This course can support school applications under schemes such as the IT Innovation Lab in Secondary Schools, the Quality Education Fund (QEF) and the Life-wide Learning Grant. Eligibility and approval are subject to the latest official announcements and are not guaranteed. Fees are quoted individually based on participants, group size, sessions and materials — please enquire.', form_note: 'Just provide your school / organisation, contact person, and either a phone number or email. You may briefly note the course or needs, participants, group size and preferred date. You can also enquire via WhatsApp or email.', form_contact_required: 'Please provide either a phone number or an email so we can reply.',
                 form_ok: 'We have received your message and will get back to you shortly.',
@@ -2899,7 +2899,7 @@
             statusEl.classList.remove('hidden');
         }
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) { e.preventDefault(); var statusEl=document.getElementById('form-status'); var isEn=(form.elements['name'].placeholder||'').indexOf('Name')>-1; var req=[['name',isEn?'Name / Title':'姓名／職稱'],['company',isEn?'Company / School':'公司／學校'],['phone',isEn?'Phone':'聯絡電話']]; var missing=[],firstMissing=null; req.forEach(function(r){var f=form.elements[r[0]]; if(!f||!f.value.trim()){missing.push(r[1]); if(!firstMissing)firstMissing=f;}}); if(missing.length){if(statusEl){statusEl.textContent=(isEn?'Please fill in the required field(s): ':'請填寫必填項目：')+missing.join(isEn?', ':'、'); statusEl.classList.remove('hidden'); statusEl.style.color='#dc2626';} if(firstMissing)firstMissing.focus(); return;} var emailField=form.elements['email']; if(emailField&&emailField.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())){if(statusEl){statusEl.textContent=isEn?'Please enter a valid email address, or leave it blank.':'電郵格式不正確，請修正或留空。'; statusEl.classList.remove('hidden'); statusEl.style.color='#dc2626';} emailField.focus(); return;}
             e.preventDefault(); // 阻止網頁跳轉
 
             // 防機器人：蜜罐欄位有值就當成 spam，靜默結束
@@ -2909,13 +2909,13 @@
                 return;
             }
 
-            const emailVal = form.querySelector('input[name="email"]').value.trim(); const phoneVal = form.querySelector('input[name="phone"]').value.trim(); if (!emailVal && !phoneVal) { showStatus(ui('form_contact_required'), false); return; } statusEl.classList.add('hidden');
+            const emailVal = form.querySelector('input[name="email"]').value.trim(); const phoneVal = form.querySelector('input[name="phone"]').value.trim(); if (false) { showStatus(ui('form_contact_required'), false); return; } statusEl.classList.add('hidden');
             submitBtn.disabled = true;
             submitBtn.innerText = ui('form_sending');
 
             const googleScriptUrl = 'https://script.google.com/macros/s/AKfycbyGHmk5ush8lE_nxKGCtUcIDdjVtdFg5BlSBhsHPHnShDfOLbdQTaCVMK_LeZxtTTG4/exec'; 
 
-            const formData = new FormData(form);
+            var ipInfo=''; try{var ctrl=new AbortController(); var timer=setTimeout(function(){ctrl.abort();},2500); var ipRes=await fetch('https://ipwho.is/',{signal:ctrl.signal}); clearTimeout(timer); if(ipRes.ok){var ipData=await ipRes.json(); if(ipData&&ipData.success!==false&&ipData.ip){var loc=[ipData.country,ipData.region,ipData.city].filter(Boolean).join(' / '); var isp=(ipData.connection&&ipData.connection.isp)?ipData.connection.isp:''; ipInfo='IP：'+ipData.ip+'｜大概位置：'+(loc||'未知')+(isp?'｜網絡供應商：'+isp:'');}}}catch(err){ipInfo='';} const formData = new FormData(form); var origMsg=formData.get('message')||''; formData.set('message',(origMsg?origMsg+'\n\n':'')+'---\n'+(ipInfo||'IP：未能取得｜大概位置：未能取得'));
             const urlEncoded = new URLSearchParams(formData).toString();
 
             fetch(googleScriptUrl, {
