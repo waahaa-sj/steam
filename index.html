@@ -1032,7 +1032,7 @@
                 </div>
 
                 <button type="submit" id="submit-btn" class="w-full bg-white text-stone-900 font-bold py-3 rounded-lg hover:bg-stone-200 transition shadow-lg tracking-wider" data-i18n="btn_submit">提交</button>
-                <p <p class="text-xs text-center opacity-70">提交即同意記錄 IP 及大概位置作查詢跟進。By submitting, you agree that your IP address and approximate location may be recorded for enquiry follow-up.</p><p id="form-status" class="text-sm text-center hidden" role="status" aria-live="polite"></p>
+                <p class="text-xs text-center opacity-70">提交即同意記錄 IP 及大概位置作查詢跟進。By submitting, you agree that your IP address and approximate location may be recorded for enquiry follow-up.</p><p id="form-status" class="text-sm text-center hidden" role="status" aria-live="polite"></p>
             </form>
             <!-- 聯絡資料 -->
             <div class="text-center mb-16 -mt-12 relative z-20">
@@ -2899,7 +2899,7 @@
             statusEl.classList.remove('hidden');
         }
 
-        form.addEventListener('submit', async function(e) { e.preventDefault(); var statusEl=document.getElementById('form-status'); var isEn=(form.elements['name'].placeholder||'').indexOf('Name')>-1; var req=[['name',isEn?'Name / Title':'姓名／職稱'],['company',isEn?'Company / School':'公司／學校'],['phone',isEn?'Phone':'聯絡電話']]; var missing=[],firstMissing=null; req.forEach(function(r){var f=form.elements[r[0]]; if(!f||!f.value.trim()){missing.push(r[1]); if(!firstMissing)firstMissing=f;}}); if(missing.length){if(statusEl){statusEl.textContent=(isEn?'Please fill in the required field(s): ':'請填寫必填項目：')+missing.join(isEn?', ':'、'); statusEl.classList.remove('hidden'); statusEl.style.color='#dc2626';} if(firstMissing)firstMissing.focus(); return;} var emailField=form.elements['email']; if(emailField&&emailField.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())){if(statusEl){statusEl.textContent=isEn?'Please enter a valid email address, or leave it blank.':'電郵格式不正確，請修正或留空。'; statusEl.classList.remove('hidden'); statusEl.style.color='#dc2626';} emailField.focus(); return;}
+        form.addEventListener('submit', async function(e) { e.preventDefault(); var statusBox=document.getElementById('form-status'); var isEn=(form.elements['name'].placeholder||'').indexOf('Name')>-1; var req=[['name',isEn?'Name / Title':'姓名／職稱'],['company',isEn?'Company / School':'公司／學校'],['phone',isEn?'Phone':'聯絡電話']]; var missing=[],firstMissing=null; req.forEach(function(r){var f=form.elements[r[0]]; if(!f||!f.value.trim()){missing.push(r[1]); if(!firstMissing)firstMissing=f;}}); if(missing.length){if(statusBox){statusBox.textContent=(isEn?'Please fill in the required field(s): ':'請填寫必填項目：')+missing.join(isEn?', ':'、'); statusBox.classList.remove('hidden'); statusBox.style.color='#dc2626';} if(firstMissing)firstMissing.focus(); return;} var emailField=form.elements['email']; if(emailField&&emailField.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())){if(statusBox){statusBox.textContent=isEn?'Please enter a valid email address, or leave it blank.':'電郵格式不正確，請修正或留空。'; statusBox.classList.remove('hidden'); statusBox.style.color='#dc2626';} emailField.focus(); return;}
             e.preventDefault(); // 阻止網頁跳轉
 
             // 防機器人：蜜罐欄位有值就當成 spam，靜默結束
